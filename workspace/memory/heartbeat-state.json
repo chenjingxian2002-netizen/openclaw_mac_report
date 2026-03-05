@@ -1,0 +1,14 @@
+{
+  "lastChecks": {
+    "email": null,
+    "calendar": null,
+    "weather": null,
+    "reports": null
+  },
+  "reportSchedule": {
+    "morning": "09:00",
+    "afternoon": "14:00",
+    "night": "21:00"
+  },
+  "lastReportGeneration": "2026-03-05 10:18 GMT+8"
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skills": {
+    "openclaw-backup": {
+      "version": "1.0.0",
+      "installedAt": 1772680994595
+    },
+    "openclaw-sec": {
+      "version": "0.2.6",
+      "installedAt": 1772681910293
+    },
+    "feishu-doc-manager": {
+      "version": "1.0.0",
+      "installedAt": 1772682059592
+    },
+    "feishu-doc": {
+      "version": "1.2.7",
+      "installedAt": 1772682070024
+    }
+  }
+}
