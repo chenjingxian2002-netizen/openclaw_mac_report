@@ -1,0 +1,7 @@
+# OpenClaw 忽略项
+logs/
+*.log
+node_modules/
+*.cache
+# 敏感信息（必忽略，避免泄露）
+openclaw.json* # 包含 AppID/AppSecret/API Key 等敏感信息
