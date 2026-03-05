@@ -3,12 +3,16 @@
   "deviceId": "6994bf58fa8af49cff83709950dd44e2379a4e1cac0a7ae707f41cd7a14f1765",
   "tokens": {
     "operator": {
-      "token": "RkVio0Bls-5yQ1AnPew0cPihIgQTsCyDOR7PJG5vVbY",
+      "token": "_Gna3jhJu_zIDJo0Cl0_JMWRoGLLb-uzanikaRnJ73w",
       "role": "operator",
       "scopes": [
-        "operator.admin"
+        "operator.admin",
+        "operator.approvals",
+        "operator.pairing",
+        "operator.read",
+        "operator.write"
       ],
-      "updatedAtMs": 1772706470544
+      "updatedAtMs": 1772716440843
     }
   }
 }
