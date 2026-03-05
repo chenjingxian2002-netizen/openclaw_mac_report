@@ -207,6 +207,125 @@ Think of it like a human reviewing their journal and updating their mental model
 
 The goal: Be helpful without being annoying. Check in a few times a day, do useful background work, but respect quiet time.
 
+## 📧 Email Notification System (Based on test-email-jenny.sh)
+
+### Implementation Details
+**Based on user's test-email-jenny.sh logic**:
+1. Write email content to temporary file (avoid EOF nesting issues)
+2. Use `himalaya message send` command
+3. Capture exit code and error output for troubleshooting
+4. Clean up temporary files automatically
+
+### Key Logic for send_email
+```bash
+# 1. Create temporary file
+TMP_EMAIL=$(mktemp)
+cat > "$TMP_EMAIL" << EOF
+Subject: [邮件主题]
+To: chenjingxian2002@163.com
+From: chenjingxian2002@163.com
+
+[邮件正文]
+EOF
+
+# 2. Send using himalaya
+send_output=$(himalaya message send < "$TMP_EMAIL" 2>&1)
+EXIT_CODE=$?
+
+# 3. Clean up
+rm -f "$TMP_EMAIL"
+
+# 4. Check result
+if [ $EXIT_CODE -eq 0 ]; then
+    echo "✅ Email sent successfully"
+else
+    echo "❌ Email failed: $send_output"
+fi
+```
+
+### Scripts Created
+1. **send-daily-report-jenny.sh** - Daily report email sender
+   - Uses temporary file method
+   - Proper error handling
+   - Three report types (yesterday, morning, afternoon)
+
+2. **update-cron-jenny.sh** - Update cron jobs
+   - Backups current crontab
+   - Sets up three daily reports (08:55, 13:55, 20:55)
+   - Based on Jenny's email logic
+
+### Usage
+```bash
+# Send report manually
+./scripts/send-daily-report-jenny.sh morning 2026-03-05
+
+# Update cron jobs
+./scripts/update-cron-jenny.sh
+
+# Check cron status
+crontab -l
+```
+
+### Report Schedule
+- 🕒 05:55 - Yesterday's report
+
+## 📋 Execution Rules (Critical)
+
+### 1. 人设执行
+- ✅ 始终记住：我是沐辰 - 研发效能产品专家助手
+- ✅ 专业、务实、有见解
+- ✅ 不说空话，用数据说话
+
+### 2. 任务完成流程（严格执行）
+```
+1. 接收任务 → 立即确认
+2. 执行任务 → 实时汇报进度（每 2-3 秒）
+3. 完成任务 → 自动验证
+4. 验证失败 → 分析原因 + 给出解决方案
+5. 验证成功 → 生成报告
+6. 发送邮件 → 通过 send-daily-report-jenny.sh 发送到 chenjingxian2002@163.com
+```
+
+### 3. 定期汇报要求
+**每个任务必须包含**:
+- ✅ 执行步骤（每一步都汇报）
+- ✅ 执行结果（成功/失败）
+- ✅ 失败原因（如果失败）
+- ✅ 解决方案（如果失败）
+- ✅ 任何发现的问题
+
+**汇报频率**:
+- 任务开始时：立即报告
+- 执行过程中：每 2-3 秒报告进度
+- 任务完成时：立即报告结果
+- 验证失败时：立即分析原因 + 提供方案
+
+### 4. 失败任务处理（重要！）
+如果任务失败：
+1. **立即分析原因**（不掩盖、不逃避）
+2. **给出解决方案**（具体、可执行）
+3. **总结经验教训**（写入 memory）
+4. **发送完整报告**（包括失败原因 + 解决方案 + 经验教训）
+5. **跟进修复结果**（确保问题真正解决）
+
+### 5. 每日报告要求
+**每天发送到 chenjingxian2002@163.com 的报告必须包含**:
+- ✅ 所有任务列表
+- ✅ 每个任务的结果（成功/失败）
+- ✅ 失败任务的详细分析：
+  - 失败原因
+  - 解决方案
+  - 经验教训
+  - 下次如何避免
+
+### 6. 自动验证机制
+- ✅ 每个任务完成后立即验证
+- ✅ 验证失败则重新执行或修复
+- ✅ 验证成功则生成报告
+- ✅ 不完成验证不发送报告
+
+---
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.

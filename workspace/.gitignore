@@ -1,25 +1,56 @@
-# Node modules
+# Dependencies
 node_modules/
+.pnpm-store/
+bun.lockb
+yarn.lock
+package-lock.json
 
-# Backups (to prevent infinite loop)
+# Caches
+completions/
+.cache/
+*.cache
+.cache-
+
+# Logs
+*.log
+logs/
+
+# Backups
 backups/
+*.tar.gz
+*.zip
+*.rar
 
-# Git
-.git/
+# Session data
+telegram/
 
 # OS files
 .DS_Store
 Thumbs.db
+.DS_Store?
+._*
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Logs
-*.log
+*.sublime-*
 
 # Temporary files
 tmp/
 temp/
+*.tmp
+*.bak
+*.backup
+temp-*
+
+# Build artifacts
+dist/
+build/
+out/
+
+# Environment
+.env
+.env.local
+.env.*.local
